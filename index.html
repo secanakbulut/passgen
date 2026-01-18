@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>passgen</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <h1>passgen</h1>
+      <p class="sub">password generator</p>
+    </header>
+
+    <section class="card output">
+      <div class="pw-row">
+        <input id="pw" class="pw" type="text" readonly value="click generate" spellcheck="false" />
+        <button id="copy" class="btn ghost">copy</button>
+      </div>
+    </section>
+
+    <section class="card controls">
+      <div class="row">
+        <label for="len">length</label>
+        <div class="slider-wrap">
+          <input id="len" type="range" min="8" max="64" value="16" />
+          <span id="lenVal" class="len-val">16</span>
+        </div>
+      </div>
+
+      <div class="row toggles">
+        <label class="check"><input type="checkbox" id="lower" checked /> lowercase</label>
+        <label class="check"><input type="checkbox" id="upper" checked /> uppercase</label>
+        <label class="check"><input type="checkbox" id="digits" checked /> digits</label>
+        <label class="check"><input type="checkbox" id="symbols" /> symbols</label>
+      </div>
+
+      <button id="gen" class="btn primary">generate</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
