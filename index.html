@@ -10,7 +10,7 @@
   <main class="wrap">
     <header class="top">
       <h1>passgen</h1>
-      <p class="sub">password generator</p>
+      <p class="sub">password generator with a real strength estimate</p>
     </header>
 
     <section class="card output">
@@ -37,6 +37,20 @@
       </div>
 
       <button id="gen" class="btn primary">generate</button>
+    </section>
+
+    <section class="card strength">
+      <div class="strength-row">
+        <div class="metric">
+          <div class="metric-label">entropy</div>
+          <div id="entropy" class="metric-value">0 bits</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">crack time</div>
+          <div id="crack" class="metric-value">click generate</div>
+        </div>
+      </div>
+      <div id="verdict" class="verdict">no password yet</div>
     </section>
   </main>
 
