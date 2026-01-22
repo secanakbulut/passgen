@@ -10,14 +10,15 @@
   <main class="wrap">
     <header class="top">
       <h1>passgen</h1>
-      <p class="sub">password generator with a real strength estimate</p>
+      <p class="sub">a password generator that also tells you how strong it actually is</p>
     </header>
 
     <section class="card output">
       <div class="pw-row">
         <input id="pw" class="pw" type="text" readonly value="click generate" spellcheck="false" />
-        <button id="copy" class="btn ghost">copy</button>
+        <button id="copy" class="btn ghost" title="copy to clipboard">copy</button>
       </div>
+      <div id="copied" class="copied-note" aria-live="polite"></div>
     </section>
 
     <section class="card controls">
@@ -30,10 +31,26 @@
       </div>
 
       <div class="row toggles">
-        <label class="check"><input type="checkbox" id="lower" checked /> lowercase</label>
-        <label class="check"><input type="checkbox" id="upper" checked /> uppercase</label>
-        <label class="check"><input type="checkbox" id="digits" checked /> digits</label>
-        <label class="check"><input type="checkbox" id="symbols" /> symbols</label>
+        <label class="check">
+          <input type="checkbox" id="lower" checked />
+          <span>lowercase</span>
+          <small>a-z</small>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="upper" checked />
+          <span>uppercase</span>
+          <small>A-Z</small>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="digits" checked />
+          <span>digits</span>
+          <small>0-9</small>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="symbols" />
+          <span>symbols</span>
+          <small>!@#$...</small>
+        </label>
       </div>
 
       <button id="gen" class="btn primary">generate</button>
@@ -50,7 +67,39 @@
           <div id="crack" class="metric-value">click generate</div>
         </div>
       </div>
+      <div class="bar-wrap">
+        <div id="bar" class="bar"></div>
+      </div>
       <div id="verdict" class="verdict">no password yet</div>
+    </section>
+
+    <section class="card history">
+      <div class="card-head">
+        <h2>last 5</h2>
+        <button id="clearHist" class="link">clear</button>
+      </div>
+      <ul id="histList" class="hist-list">
+        <li class="hist-empty">history is empty</li>
+      </ul>
+    </section>
+
+    <section class="card info">
+      <h2>how the math works</h2>
+      <p>
+        Shannon entropy of a randomly chosen password is
+        <code>H = log2(N^L) = L · log2(N)</code>,
+        where <code>N</code> is the size of the active charset and <code>L</code> is the length.
+        More bits is exponentially harder.
+      </p>
+      <p>
+        For the crack time, I assume an attacker can try about <code>10^11</code> guesses per second
+        on a modern GPU farm. On average they need to search half the space, so
+        <code>t ≈ 2^(H-1) / 10^11</code> seconds.
+      </p>
+      <p class="small">
+        This only matters if the password is actually random. If you reuse the same password
+        on five sites, none of this saves you.
+      </p>
     </section>
   </main>
 
