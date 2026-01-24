@@ -42,6 +42,13 @@ clearHistBtn.addEventListener("click", () => {
   renderHist();
 });
 
+// regenerate when toggles change, only if we already have a password
+Object.values(toggles).forEach((cb) => {
+  cb.addEventListener("change", () => {
+    if (pwEl.value && pwEl.value !== "click generate") generate();
+  });
+});
+
 function activeCharset() {
   let pool = "";
   if (toggles.lower.checked) pool += SETS.lower;
