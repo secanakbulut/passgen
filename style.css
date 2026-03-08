@@ -329,3 +329,8 @@ html, body {
   .toggles { grid-template-columns: 1fr; }
   .top h1 { font-size: 30px; }
 }
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
