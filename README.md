@@ -1,5 +1,7 @@
 # passgen
 
+![](docs/screenshot.png)
+
 A password generator with a strength meter that does not lie. Most generators give you a green bar and call it a day. This one tells you the actual entropy in bits and roughly how long it would take to brute force, based on numbers you can argue with.
 
 ## The math
